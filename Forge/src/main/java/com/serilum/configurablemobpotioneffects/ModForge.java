@@ -2,6 +2,7 @@ package com.serilum.configurablemobpotioneffects;
 
 import com.natamus.collective.check.RegisterMod;
 import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.configurablemobpotioneffects.data.Constants;
 import com.serilum.configurablemobpotioneffects.forge.events.ForgeMobEffectsEvent;
 import com.serilum.configurablemobpotioneffects.util.Reference;
 import com.serilum.configurablemobpotioneffects.util.Util;
@@ -31,7 +32,7 @@ public class ModForge {
 		try {
 			Util.loadMobConfigFile();
 		} catch (Exception ex) {
-			System.out.println("[" + Reference.NAME + "] Error loading the entity config file. The mod has been disabled.");
+			Constants.logger.warn("[" + Reference.NAME + "] Error loading the entity config file. The mod has been disabled.");
 			return;
 		}
 
