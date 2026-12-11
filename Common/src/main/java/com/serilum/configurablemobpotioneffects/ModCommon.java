@@ -1,6 +1,6 @@
 package com.serilum.configurablemobpotioneffects;
 
-import com.natamus.collective.config.DuskConfigCustomFile;
+import com.serilum.collective.config.DuskConfigCustomFile;
 import com.serilum.configurablemobpotioneffects.util.Reference;
 import com.serilum.configurablemobpotioneffects.util.Util;
 

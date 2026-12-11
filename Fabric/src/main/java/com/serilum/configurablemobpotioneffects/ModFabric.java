@@ -1,8 +1,8 @@
 package com.serilum.configurablemobpotioneffects;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
-import com.natamus.collective.fabric.callbacks.CollectiveEntityEvents;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
+import com.serilum.collective.fabric.callbacks.CollectiveEntityEvents;
 import com.serilum.configurablemobpotioneffects.cmd.CommandCmpe;
 import com.serilum.configurablemobpotioneffects.data.Constants;
 import com.serilum.configurablemobpotioneffects.events.MobEffectsEvent;

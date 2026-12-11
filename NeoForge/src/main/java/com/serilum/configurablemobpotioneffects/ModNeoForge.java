@@ -1,7 +1,7 @@
 package com.serilum.configurablemobpotioneffects;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.configurablemobpotioneffects.data.Constants;
 import com.serilum.configurablemobpotioneffects.neoforge.events.NeoForgeMobEffectsEvent;
 import com.serilum.configurablemobpotioneffects.util.Reference;

@@ -1,8 +1,8 @@
 package com.serilum.configurablemobpotioneffects.util;
 
-import com.natamus.collective.functions.DataFunctions;
-import com.natamus.collective.functions.NumberFunctions;
-import com.natamus.collective.functions.StringFunctions;
+import com.serilum.collective.functions.DataFunctions;
+import com.serilum.collective.functions.NumberFunctions;
+import com.serilum.collective.functions.StringFunctions;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
