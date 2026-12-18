@@ -11,8 +11,8 @@ import net.minecraft.world.level.Level;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 public class MobEffectsEvent {
-	public static void onEntityJoin(Level world, Entity entity) {
-		if (world.isClientSide) {
+	public static void onEntityJoin(Level level, Entity entity) {
+		if (level.isClientSide) {
 			return;
 		}
 		
@@ -38,11 +38,15 @@ public class MobEffectsEvent {
 		}
 	}
 	
-	public static void onEntityDamage(Level world, Entity entity, DamageSource damageSource, float damageAmount) {
-		if (world.isClientSide) {
+	public static void onEntityDamage(Level level, Entity entity, DamageSource damageSource, float damageAmount) {
+		if (level.isClientSide) {
 			return;
 		}
-		
+
+		if (damageAmount <= 0) {
+			return;
+		}
+
 		Entity source = damageSource.getEntity();
 		if (source == null) {
 			return;

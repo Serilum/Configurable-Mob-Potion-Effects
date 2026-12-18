@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "configurablemobpotioneffects",
-  "version": "4.1",
+  "version": "4.2",
 
   "name": "Configurable Mob Potion Effects",
   "description": "Configurably set potion effects for all living entities, permanent for self and on damage for others.",
@@ -23,7 +23,7 @@
     "fabric": "*",
     "minecraft": ">=1.21",
     "java": ">=21",
-    "collective": ">=8.84"
+    "collective": ">=9.3"
   },
 
   "custom": {
@@ -44,6 +44,7 @@
 	  " aternosorg",
 	  " Cherriesaurus",
 	  " Linda Jansen",
+	  " losivart",
 	  " MWS",
 	  " Tyler Behl"
   ]
