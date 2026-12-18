@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "configurablemobpotioneffects",
-  "version": "4.1",
+  "version": "4.2",
 
   "name": "Configurable Mob Potion Effects",
   "description": "Configurably set potion effects for all living entities, permanent for self and on damage for others.",
@@ -23,7 +23,7 @@
     "fabric-api": "*",
     "minecraft": ">=26.4",
     "java": ">=25",
-    "collective": ">=9.2"
+    "collective": ">=9.3"
   },
 
   "custom": {

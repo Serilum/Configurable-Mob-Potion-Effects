@@ -41,7 +41,11 @@ public class MobEffectsEvent {
 		if (level.isClientSide()) {
 			return;
 		}
-		
+
+		if (damageAmount <= 0) {
+			return;
+		}
+
 		Entity source = damageSource.getEntity();
 		if (source == null) {
 			return;

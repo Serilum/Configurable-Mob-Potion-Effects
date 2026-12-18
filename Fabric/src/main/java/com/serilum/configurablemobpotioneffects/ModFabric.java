@@ -11,6 +11,8 @@ import com.serilum.configurablemobpotioneffects.util.Util;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -33,24 +35,26 @@ public class ModFabric implements ModInitializer {
 	}
 
 	private void loadEvents() {
-		try {
-			Util.loadMobConfigFile();
-		} catch (Exception ex) {
-			Constants.logger.warn("[" + Reference.NAME + "] Error loading the entity config file. The mod has been disabled.");
-			return;
-		}
+		ServerLifecycleEvents.SERVER_STARTING.register((MinecraftServer minecraftServer) -> {
+			try {
+				Util.loadMobConfigFile();
+			}
+			catch (Exception ignored) {
+				Constants.logger.warn("[" + Reference.NAME + "] Error loading the entity config file.");
+			}
+		});
 
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
 			CommandCmpe.register(dispatcher);
 		});
 
-		ServerEntityEvents.ENTITY_LOAD.register((Entity entity, ServerLevel world) -> {
-			MobEffectsEvent.onEntityJoin(world, entity);
+		ServerEntityEvents.ENTITY_LOAD.register((Entity entity, ServerLevel serverLevel) -> {
+			MobEffectsEvent.onEntityJoin(serverLevel, entity);
 		});
 
-		CollectiveEntityEvents.ON_LIVING_ATTACK.register((Level world, Entity entity, DamageSource damageSource, float damageAmount) -> {
-			MobEffectsEvent.onEntityDamage(world, entity, damageSource, damageAmount);
-			return true;
+		CollectiveEntityEvents.ON_LIVING_DAMAGE_CALC.register((Level level, Entity entity, DamageSource damageSource, float damageAmount) -> {
+			MobEffectsEvent.onEntityDamage(level, entity, damageSource, damageAmount);
+			return damageAmount;
 		});
 	}
 
